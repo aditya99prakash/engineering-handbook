@@ -63,25 +63,19 @@ For each core operation, estimate arrival rate (average and peak), payload size,
 
 For a stream:
 
-\[
-\text{raw bytes/sec} = \text{events/sec} \times \text{average bytes/event}
-\]
+**Raw bytes/sec = events/sec × average bytes/event**
 
 A useful concurrency approximation is Little's Law:
 
-\[
-L = \lambda W
-\]
+**L = λ × W**
 
-where \(L\) is average in-flight work, \(\lambda\) is arrival rate and \(W\) is average time in the system. If a service receives 8,000 requests per second and each request spends 80 ms in the service, average in-flight work is approximately 640. This is a better starting point for connection-pool and worker sizing than multiplying daily active users by an arbitrary factor.
+where **L** is average in-flight work, **λ** is arrival rate and **W** is average time in the system. If a service receives 8,000 requests per second and each request spends 80 ms in the service, average in-flight work is approximately 640. This is a better starting point for connection-pool and worker sizing than multiplying daily active users by an arbitrary factor.
 
 ## 1.2 Worked example: a metrics fleet
 
 The supplied Metrics Monitoring notes use 500,000 machines, each emitting 100 metric samples every 10 seconds:
 
-\[
-500{,}000 \times \frac{100}{10} = 5{,}000{,}000\ \text{samples/sec}
-\]
+**500,000 × (100 / 10) = 5,000,000 samples/sec**
 
 At 100–200 bytes per sample, raw ingress is approximately 500 MB/s to 1 GB/s. Over a day, that is approximately 43.2–86.4 TB of raw sample payload before indexes, replication, compression, metadata or storage-engine amplification. The arithmetic tells us that a naive synchronous write from every agent into one database is not a credible architecture.
 
@@ -1066,7 +1060,7 @@ A monitoring platform collects measurements from a large fleet, stores them as t
 The supplied notes use 500,000 monitored servers, each emitting 100 samples every 10 seconds:
 
 
-\[R = 500{,}000 \times 100 / 10 = 5{,}000{,}000\] samples/second.
+**R = 500,000 × 100 / 10 = 5,000,000 samples/second.**
 
 At 100–200 bytes per sample, raw input is roughly 500 MB/s–1 GB/s before compression, replication and indexing. At this scale, even small per-event overheads matter. Dashboards should query ranges spanning days or weeks within seconds; alerts should fire within roughly one minute of an underlying condition; the system must tolerate late and out-of-order samples.
 
