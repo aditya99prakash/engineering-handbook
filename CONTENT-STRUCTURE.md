@@ -55,3 +55,13 @@ The workbook adds:
 - Rate-limiter policy CRUD, multi-scope key model, atomic fixed-window and exact sliding-log Lua examples, token bucket code, sliding-window-counter math, Redis Cluster hash-slot trade-offs, HTTP 429 responses and analytics events.
 - Concrete API and storage examples for Yelp, Instagram, distributed cache, auction, scheduler, news aggregation, payments, ChatGPT-style streaming, collaborative editing, metrics, Calendar and WhatsApp messaging.
 - LLD implementation contracts for composite criteria, notification delivery outcomes, monotonic read receipts, atomic seat holds, bounded queues and delayed-task cancellation.
+
+
+## Part V — Worked implementation workbook
+
+The companion implementation workbook is split into four source files for review and editing, but is concatenated into the same published book. Its purpose is to move beyond diagrams and architecture summaries into implementable designs.
+
+- Elasticsearch PDF searcher: lifecycle state machine, document metadata/outbox DDL, upload APIs, extraction/chunking, explicit mappings, bulk NDJSON, AND/phrase/wildcard queries, ACL filters, cursors, reindexing, failure handling and operational tests.
+- Rate limiter: policy CRUD and schema, fixed-window atomic Lua, sliding-window log, sliding-window counter math, token bucket, Redis Cluster hash-slot constraints, Java service contract, 429 response and analytics envelope.
+- Product HLD implementations: Yelp, Instagram, distributed cache, auction, scheduler, news, payments, ChatGPT-style streaming, Google Docs, metrics, Calendar, messaging and LinkedIn.
+- LLD examples: composable search criteria, notification delivery results, read receipt transitions, atomic booking seats, producer-consumer shutdown and delayed-task cancellation.
