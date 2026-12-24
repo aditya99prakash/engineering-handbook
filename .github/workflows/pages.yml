@@ -6,6 +6,9 @@ on:
     paths:
       - "ENGINEERING_SYSTEMS_HANDBOOK.md"
       - "WORKED_IMPLEMENTATION_WORKBOOK.md"
+      - "WORKED_IMPLEMENTATION_WORKBOOK_PART2.md"
+      - "WORKED_IMPLEMENTATION_WORKBOOK_PART3.md"
+      - "WORKED_IMPLEMENTATION_WORKBOOK_PART4.md"
       - "reader.html"
       - "book-reader.css"
       - "book-assets/**"
@@ -44,10 +47,11 @@ jobs:
       - name: Build reading site and book formats
         run: |
           mkdir -p build public/book
-          cat ENGINEERING_SYSTEMS_HANDBOOK.md WORKED_IMPLEMENTATION_WORKBOOK.md > build/HANDBOOK_COMPLETE.md
+          cat ENGINEERING_SYSTEMS_HANDBOOK.md WORKED_IMPLEMENTATION_WORKBOOK.md WORKED_IMPLEMENTATION_WORKBOOK_PART2.md WORKED_IMPLEMENTATION_WORKBOOK_PART3.md WORKED_IMPLEMENTATION_WORKBOOK_PART4.md > build/HANDBOOK_COMPLETE.md
           cp book-reader.css public/book-reader.css
           cp index.html public/index.html
-          cp WORKED_IMPLEMENTATION_WORKBOOK.md public/WORKED_IMPLEMENTATION_WORKBOOK.md
+          cp WORKED_IMPLEMENTATION_WORKBOOK.md WORKED_IMPLEMENTATION_WORKBOOK_PART2.md WORKED_IMPLEMENTATION_WORKBOOK_PART3.md WORKED_IMPLEMENTATION_WORKBOOK_PART4.md public/
+          cp build/HANDBOOK_COMPLETE.md public/ENGINEERING_SYSTEMS_HANDBOOK_COMPLETE.md
           cp -R book-assets public/book-assets
           pandoc build/HANDBOOK_COMPLETE.md --from markdown+yaml_metadata_block+fenced_divs+bracketed_spans+tex_math_single_backslash+tex_math_dollars --standalone --toc --number-sections --mathjax --css=book-reader.css --resource-path=.:book-assets:build -o public/reader.html
           python3 - <<'PY'
