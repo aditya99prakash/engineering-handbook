@@ -43,10 +43,18 @@ jobs:
       - name: Build reading site and book formats
         run: |
           mkdir -p public/book
-          cp reader.html public/reader.html
           cp book-reader.css public/book-reader.css
           cp index.html public/index.html
           cp -R book-assets public/book-assets
+          pandoc ENGINEERING_SYSTEMS_HANDBOOK.md --from markdown+yaml_metadata_block+fenced_divs+bracketed_spans+tex_math_single_backslash+tex_math_dollars --standalone --toc --number-sections --mathjax --css=book-reader.css --resource-path=.:book-assets -o public/reader.html
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path("public/reader.html")
+          html = path.read_text(encoding="utf-8")
+          html = html.replace("<body>", '<body>\\n<main class="book-content">', 1)
+          html = html.replace("</body>", "</main>\\n</body>", 1)
+          path.write_text(html, encoding="utf-8")
+          PY
           pandoc ENGINEERING_SYSTEMS_HANDBOOK.md --from markdown+yaml_metadata_block+fenced_divs+bracketed_spans+tex_math_single_backslash+tex_math_dollars --standalone --toc --number-sections --resource-path=.:book-assets -o public/book/Engineering_Systems_Handbook.docx
           pandoc ENGINEERING_SYSTEMS_HANDBOOK.md --from markdown+yaml_metadata_block+fenced_divs+bracketed_spans+tex_math_single_backslash+tex_math_dollars --standalone --toc --number-sections --resource-path=.:book-assets --pdf-engine=xelatex -V geometry:margin=0.8in -V mainfont="DejaVu Serif" -V sansfont="DejaVu Sans" -V monofont="DejaVu Sans Mono" -o public/book/Engineering_Systems_Handbook.pdf
           pandoc ENGINEERING_SYSTEMS_HANDBOOK.md --from markdown+yaml_metadata_block+fenced_divs+bracketed_spans+tex_math_single_backslash+tex_math_dollars --standalone --toc --number-sections --resource-path=.:book-assets --epub-cover-image=book-assets/yelp-hld.png -o public/book/Engineering_Systems_Handbook.epub
