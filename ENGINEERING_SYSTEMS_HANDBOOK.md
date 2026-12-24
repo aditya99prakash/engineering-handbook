@@ -44,6 +44,8 @@ This handbook is organized as a progression from system reasoning to complete de
 
 Read a chapter end to end when learning a design. For interview practice, begin with the requirements and entity sections, pause before the HLD, and try to draw the design yourself. Then compare your approach with the trade-offs and failure cases in the rest of the chapter. The appendices identify missing source material and provide checklists for reviewing future designs.
 
+**Part V — Worked implementation workbook** accompanies the conceptual chapters with concrete contracts and implementation artefacts. It includes real-shaped request/response payloads, SQL DDL, Elasticsearch mappings and query DSL, Redis Lua scripts, Kafka event envelopes, Java code sketches and test matrices. The build concatenates that workbook into the reader and all downloadable book formats. It is intentionally separate as a Markdown source file so individual implementation examples can be edited and reviewed without making the conceptual chapters harder to navigate.
+
 Every diagram also has an editable Graphviz `.dot` source alongside its rendered image in `book-assets/`.
 
 
