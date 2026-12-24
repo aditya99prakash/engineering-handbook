@@ -171,15 +171,11 @@ The request ID must be unique per attempted request, not a constant value. The e
 
 Let the window length be `W`, the elapsed time in the current fixed bucket be `e`, the previous bucket count be `P` and the current bucket count be `C`. Approximate the requests still inside the rolling window as:
 
-\[
-E = C + P \times \frac{W-e}{W}
-\]
+**E = C + P × ((W − e) / W)**
 
 If the limit is 100 requests/minute, the previous bucket contains 80, the current bucket contains 50, and 15 seconds have elapsed in the current minute, the estimate is:
 
-\[
-E = 50 + 80 \times \frac{45}{60} = 110
-\]
+**E = 50 + 80 × (45 / 60) = 110**
 
 The request should be rejected under a limit of 100. This smooths the fixed-window boundary while keeping only two counters. It is an estimate: it assumes traffic in the previous bucket was distributed roughly uniformly. It is not equivalent to the exact timestamp log.
 
