@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "ENGINEERING_SYSTEMS_HANDBOOK.md"
+      - "WORKED_IMPLEMENTATION_WORKBOOK.md"
       - "reader.html"
       - "book-reader.css"
       - "book-assets/**"
@@ -42,11 +43,13 @@ jobs:
 
       - name: Build reading site and book formats
         run: |
-          mkdir -p public/book
+          mkdir -p build public/book
+          cat ENGINEERING_SYSTEMS_HANDBOOK.md WORKED_IMPLEMENTATION_WORKBOOK.md > build/HANDBOOK_COMPLETE.md
           cp book-reader.css public/book-reader.css
           cp index.html public/index.html
+          cp WORKED_IMPLEMENTATION_WORKBOOK.md public/WORKED_IMPLEMENTATION_WORKBOOK.md
           cp -R book-assets public/book-assets
-          pandoc ENGINEERING_SYSTEMS_HANDBOOK.md --from markdown+yaml_metadata_block+fenced_divs+bracketed_spans+tex_math_single_backslash+tex_math_dollars --standalone --toc --number-sections --mathjax --css=book-reader.css --resource-path=.:book-assets -o public/reader.html
+          pandoc build/HANDBOOK_COMPLETE.md --from markdown+yaml_metadata_block+fenced_divs+bracketed_spans+tex_math_single_backslash+tex_math_dollars --standalone --toc --number-sections --mathjax --css=book-reader.css --resource-path=.:book-assets:build -o public/reader.html
           python3 - <<'PY'
           from pathlib import Path
           path = Path("public/reader.html")
@@ -55,9 +58,9 @@ jobs:
           html = html.replace("</body>", "</main>" + chr(10) + "</body>", 1)
           path.write_text(html, encoding="utf-8")
           PY
-          pandoc ENGINEERING_SYSTEMS_HANDBOOK.md --from markdown+yaml_metadata_block+fenced_divs+bracketed_spans+tex_math_single_backslash+tex_math_dollars --standalone --toc --number-sections --resource-path=.:book-assets -o public/book/Engineering_Systems_Handbook.docx
-          pandoc ENGINEERING_SYSTEMS_HANDBOOK.md --from markdown+yaml_metadata_block+fenced_divs+bracketed_spans+tex_math_single_backslash+tex_math_dollars --standalone --toc --number-sections --resource-path=.:book-assets --pdf-engine=xelatex -V geometry:margin=0.8in -V mainfont="DejaVu Serif" -V sansfont="DejaVu Sans" -V monofont="DejaVu Sans Mono" -o public/book/Engineering_Systems_Handbook.pdf
-          pandoc ENGINEERING_SYSTEMS_HANDBOOK.md --from markdown+yaml_metadata_block+fenced_divs+bracketed_spans+tex_math_single_backslash+tex_math_dollars --standalone --toc --number-sections --resource-path=.:book-assets --epub-cover-image=book-assets/yelp-hld.png -o public/book/Engineering_Systems_Handbook.epub
+          pandoc build/HANDBOOK_COMPLETE.md --from markdown+yaml_metadata_block+fenced_divs+bracketed_spans+tex_math_single_backslash+tex_math_dollars --standalone --toc --number-sections --resource-path=.:book-assets:build -o public/book/Engineering_Systems_Handbook.docx
+          pandoc build/HANDBOOK_COMPLETE.md --from markdown+yaml_metadata_block+fenced_divs+bracketed_spans+tex_math_single_backslash+tex_math_dollars --standalone --toc --number-sections --resource-path=.:book-assets --pdf-engine=xelatex -V geometry:margin=0.8in -V mainfont="DejaVu Serif" -V sansfont="DejaVu Sans" -V monofont="DejaVu Sans Mono" -o public/book/Engineering_Systems_Handbook.pdf
+          pandoc build/HANDBOOK_COMPLETE.md --from markdown+yaml_metadata_block+fenced_divs+bracketed_spans+tex_math_single_backslash+tex_math_dollars --standalone --toc --number-sections --resource-path=.:book-assets --epub-cover-image=book-assets/yelp-hld.png -o public/book/Engineering_Systems_Handbook.epub
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
