@@ -45,3 +45,13 @@
 - Calendar has a detailed walkthrough and a final five-page cheat sheet. The final cheat sheet is the canonical reference; the walkthrough explains the decisions.
 - Amazon LLD and DSA source documents explicitly distinguish detailed reports from reconstructed or title-only prompts. That evidence distinction is retained.
 - The WhatsApp read-receipt feature is LLD. It is not treated as the full WhatsApp HLD.
+
+## Worked implementation workbook
+
+A new companion Part V is compiled into the same reader/PDF/DOCX/EPUB as the main manuscript. It exists because architecture diagrams and prose alone are not enough to make a system design implementable.
+
+The workbook adds:
+- Elasticsearch PDF ingestion lifecycle, Postgres metadata/outbox schema, explicit mappings, Bulk API NDJSON, AND/phrase/wildcard DSL, ACL filtering, pagination, deletion and operational tests.
+- Rate-limiter policy CRUD, multi-scope key model, atomic fixed-window and exact sliding-log Lua examples, token bucket code, sliding-window-counter math, Redis Cluster hash-slot trade-offs, HTTP 429 responses and analytics events.
+- Concrete API and storage examples for Yelp, Instagram, distributed cache, auction, scheduler, news aggregation, payments, ChatGPT-style streaming, collaborative editing, metrics, Calendar and WhatsApp messaging.
+- LLD implementation contracts for composite criteria, notification delivery outcomes, monotonic read receipts, atomic seat holds, bounded queues and delayed-task cancellation.
