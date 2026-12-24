@@ -34,7 +34,7 @@ jobs:
 
       - name: Restore editable diagram sources
         run: |
-          base64 -d book-assets/diagrams.tar.xz.b64 | tar -xJ -C book-assets
+          tar -xJf book-assets/diagrams.tar.xz.b64 -C book-assets
           for source in book-assets/*.dot; do
             dot -Tpng "$source" -o "${source%.dot}.png"
             dot -Tsvg "$source" -o "${source%.dot}.svg"
