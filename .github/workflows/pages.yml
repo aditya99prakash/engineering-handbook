@@ -74,7 +74,7 @@ jobs:
           cp WORKED_IMPLEMENTATION_WORKBOOK.md WORKED_IMPLEMENTATION_WORKBOOK_PART2.md WORKED_IMPLEMENTATION_WORKBOOK_PART3.md WORKED_IMPLEMENTATION_WORKBOOK_PART4.md public/
           cp build/HANDBOOK_COMPLETE.md public/ENGINEERING_SYSTEMS_HANDBOOK_COMPLETE.md
           cp -R book-assets public/book-assets
-          pandoc build/HANDBOOK_COMPLETE.md --from markdown+fenced_divs+bracketed_spans+tex_math_single_backslash+tex_math_dollars --standalone --metadata title="Engineering Systems Handbook" --toc --mathjax --css=book-reader.css --resource-path=.:book-assets:build -o public/reader.html
+          pandoc build/HANDBOOK_COMPLETE.md --from markdown+fenced_divs+bracketed_spans+tex_math_single_backslash+tex_math_dollars --standalone --metadata title="Engineering Systems Handbook" --toc --mathjax=https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js --css=book-reader.css --resource-path=.:book-assets:build -o public/reader.html
           python3 - <<'PY'
           from pathlib import Path
           path = Path("public/reader.html")
