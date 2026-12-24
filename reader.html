@@ -87,6 +87,18 @@
     code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
   </style>
   <link rel="stylesheet" href="book-reader.css" />
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 </head>
 <body>
 <main class="book-content">
@@ -880,11 +892,14 @@ SLOs. Distinguish user count from request rate: daily active users are
 not a capacity metric until their activity pattern and request
 distribution are understood.</p>
 <p>For a stream:</p>
-<p>[ = ]</p>
+<div class="math display">\[
+\text{raw bytes/sec} = \text{events/sec} \times \text{average bytes/event}
+\]</div>
 <p>A useful concurrency approximation is Little’s Law:</p>
-<p>[ L = W ]</p>
-<p>where (L) is average in-flight work, () is arrival rate and (W) is
-average time in the system. If a service receives 8,000 requests per
+<div class="math display">\[
+L = \lambda W
+\]</div>
+<p>where <span class="math inline">\(L\)</span> is average in-flight work, <span class="math inline">\(\lambda\)</span> is arrival rate and <span class="math inline">\(W\)</span> is average time in the system. If a service receives 8,000 requests per
 second and each request spends 80 ms in the service, average in-flight
 work is approximately 640. This is a better starting point for
 connection-pool and worker sizing than multiplying daily active users by
@@ -893,7 +908,9 @@ an arbitrary factor.</p>
 fleet</h2>
 <p>The supplied Metrics Monitoring notes use 500,000 machines, each
 emitting 100 metric samples every 10 seconds:</p>
-<p>[ 500{,}000 = 5{,}000{,}000  ]</p>
+<div class="math display">\[
+500{,}000 \times \frac{100}{10} = 5{,}000{,}000\ \text{samples/sec}
+\]</div>
 <p>At 100–200 bytes per sample, raw ingress is approximately 500 MB/s to
 1 GB/s. Over a day, that is approximately 43.2–86.4 TB of raw sample
 payload before indexes, replication, compression, metadata or
@@ -3044,7 +3061,7 @@ while alert evaluation must be timely and reliable.</p>
 <h2 id="scale-and-requirements">16.1 Scale and requirements</h2>
 <p>The supplied notes use 500,000 monitored servers, each emitting 100
 samples every 10 seconds:</p>
-<p>[R = 500{,}000 / 10 = 5{,}000{,}000] samples/second.</p>
+<p><span class="math inline">\(R = 500{,}000 \times 100 / 10 = 5{,}000{,}000\)</span> samples/second.</p>
 <p>At 100–200 bytes per sample, raw input is roughly 500 MB/s–1 GB/s
 before compression, replication and indexing. At this scale, even small
 per-event overheads matter. Dashboards should query ranges spanning days
