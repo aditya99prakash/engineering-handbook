@@ -62,12 +62,12 @@ jobs:
               # Workbook source parts use a terminal horizontal rule as a visual
               # boundary. Remove that final marker before concatenating; otherwise
               # Pandoc can misinterpret a separator at a file boundary as metadata.
-              if text.endswith("\\n---"):
+              if text.endswith(chr(10) + "---"):
                   text = text[:-4].rstrip()
               elif text.endswith("---"):
                   text = text[:-3].rstrip()
               sections.append(text)
-          Path("build/HANDBOOK_COMPLETE.md").write_text("\\n\\n".join(sections) + "\\n", encoding="utf-8")
+          Path("build/HANDBOOK_COMPLETE.md").write_text((chr(10) + chr(10)).join(sections) + chr(10), encoding="utf-8")
           PY
           cp book-reader.css public/book-reader.css
           cp index.html public/index.html
