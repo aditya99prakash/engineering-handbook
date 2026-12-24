@@ -1,0 +1,71 @@
+name: Build and deploy handbook
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ENGINEERING_SYSTEMS_HANDBOOK.md"
+      - "reader.html"
+      - "book-reader.css"
+      - "book-assets/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install book tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y graphviz pandoc texlive-xetex texlive-latex-recommended texlive-fonts-recommended fonts-dejavu-core
+
+      - name: Restore editable diagram sources
+        run: |
+          base64 -d book-assets/diagrams.tar.xz.b64 | tar -xJ -C book-assets
+          for source in book-assets/*.dot; do
+            dot -Tpng "$source" -o "${source%.dot}.png"
+            dot -Tsvg "$source" -o "${source%.dot}.svg"
+          done
+
+      - name: Build reading site and book formats
+        run: |
+          mkdir -p public/book
+          cp reader.html public/reader.html
+          cp book-reader.css public/book-reader.css
+          cp index.html public/index.html
+          cp -R book-assets public/book-assets
+          pandoc ENGINEERING_SYSTEMS_HANDBOOK.md --from markdown+yaml_metadata_block+fenced_divs+bracketed_spans --standalone --toc --number-sections --resource-path=.:book-assets -o public/book/Engineering_Systems_Handbook.docx
+          pandoc ENGINEERING_SYSTEMS_HANDBOOK.md --from markdown+yaml_metadata_block+fenced_divs+bracketed_spans --standalone --toc --number-sections --resource-path=.:book-assets --pdf-engine=xelatex -V geometry:margin=0.8in -V mainfont="DejaVu Serif" -V sansfont="DejaVu Sans" -V monofont="DejaVu Sans Mono" -o public/book/Engineering_Systems_Handbook.pdf
+          pandoc ENGINEERING_SYSTEMS_HANDBOOK.md --from markdown+yaml_metadata_block+fenced_divs+bracketed_spans --standalone --toc --number-sections --resource-path=.:book-assets --epub-cover-image=book-assets/yelp-hld.png -o public/book/Engineering_Systems_Handbook.epub
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
